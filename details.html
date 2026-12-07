@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="color">
+    <nav>
+        <h2 class="name-college">Product Website | Global Group Of Institution</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="details.html">Details</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <main class="details-main">
+        <h1 class="hh">Product Details</h1>
+        <div class="dd">
+            <div id="z" class="details-card">
+                <p>Loading product details...</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<footer>
+    <div class="fnav">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="details.html">Details</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </div>
+    <div class="fbottom">
+        <p>Global Group of Institution | Designed by | SUSMITA</p>
+    </div>
+</footer>
+
+<script>
+const ud = new URLSearchParams(window.location.search);
+let fud = ud.get('id');
+if (!fud || !/^\d+$/.test(fud) || Number(fud) < 1 || Number(fud) > 20) {
+    document.getElementById("z").innerHTML =
+    "<p class='error'>Invalid product ID. Please select a product from Home page.</p>";
+} else {
+    fetch(`https://fakestoreapi.com/products/${fud}`)
+    .then(response => response.json())
+    .then(d => {
+        document.getElementById("z").innerHTML = `
+            <div class="details-content">
+                <div class="details-image">
+                    <img src="${d.image}" alt="${d.title}">
+                </div>
+                <div class="details-info">
+                    <h2>${d.title}</h2>
+                    <h3 class="details-price">$${d.price}</h3>
+                    <p>${d.description}</p>
+                </div>
+            </div>
+        `;
+    })
+    .catch(() => {
+        document.getElementById("z").innerHTML =
+        "<p class='error'>Unable to load product details.</p>";
+    });
+}
+</script>
+
+</body>
+</html>

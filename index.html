@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Website - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hcolor">
+    <nav>
+        <h2 class="name-college">Product Website | Global Group Of Institution</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="details.html">Details</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="search-section">
+            <h1 class="product">Search here to see the product</h1>
+            <div class="search-box">
+                <input type="number" id="nu" min="1" max="20" placeholder="Enter product ID">
+                <button onclick="cl()" id="no1">Search</button>
+            </div>
+            <div id="x"></div>
+        </section>
+        <section class="products-section">
+            <h2 class="all-products">Our Products</h2>
+            <div id="t"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="fnav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="details.html">Details</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="fbottom">
+            <p>Global Group of Institution | Designed by | SUSMITA</p>
+        </div>
+    </footer>
+</div>
+
+<script>
+function cl() {
+    var n = document.getElementById("nu").value;
+    var result = document.getElementById("x");
+    if (n === "" || n < 1 || n > 20) {
+        result.innerHTML = "<p class='error'>Please enter product ID between 1 and 20.</p>";
+        return;
+    }
+    result.innerHTML = "<p>Loading product...</p>";
+    fetch(`https://fakestoreapi.com/products/${n}`)
+    .then(response => response.json())
+    .then(g => {
+        result.innerHTML = `
+            <div class="search-result">
+                <img src="${g.image}" alt="${g.title}">
+                <h3>${g.title}</h3>
+                <p class="search-price">$${g.price}</p>
+                <a class="btn-primary" href="details.html?id=${g.id}">See Details</a>
+            </div>
+        `;
+    })
+    .catch(() => {
+        result.innerHTML = "<p class='error'>Product not found.</p>";
+    });
+}
+fetch('https://fakestoreapi.com/products/')
+.then(response => response.json())
+.then(d => {
+    var fd = '';
+    d.forEach(da => {
+        fd += `
+            <div class="card">
+                <div class="product-image">
+                    <img src="${da.image}" alt="${da.title}">
+                </div>
+                <div class="card-title">${da.title}</div>
+                <p class="price">$${da.price}</p>
+                <a class="card-button" href="details.html?id=${da.id}">View Details</a>
+            </div>
+        `;
+    });
+
+    document.getElementById("t").innerHTML = fd;
+})
+.catch(() => {
+    document.getElementById("t").innerHTML = "<p>Unable to load products.</p>";
+});
+</script>
+
+</body>
+</html>
